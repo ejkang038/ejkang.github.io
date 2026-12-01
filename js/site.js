@@ -294,7 +294,7 @@ var setScrollContext;
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lightbox';
-  box.innerHTML = '<img alt=""><button class="lb-prev" aria-label="Previous">\u2190</button><button class="lb-next" aria-label="Next">\u2192</button>';
+  box.innerHTML = '<img alt=""><button class="lb-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="lb-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
   document.body.appendChild(box);
   var view = box.querySelector('img'), idx = 0;
   function show(i) { idx = (i + imgs.length) % imgs.length; view.src = imgs[idx].currentSrc || imgs[idx].src; }
@@ -304,8 +304,8 @@ var setScrollContext;
     img.addEventListener('click', function () { show(i); box.classList.add('open'); });
   });
   box.addEventListener('click', function (e) {
-    if (e.target.className === 'lb-prev') show(idx - 1);
-    else if (e.target.className === 'lb-next') show(idx + 1);
+    if (e.target.closest('.lb-prev')) show(idx - 1);
+    else if (e.target.closest('.lb-next')) show(idx + 1);
     else if (e.target !== view) close();
   });
   document.addEventListener('keydown', function (e) {
