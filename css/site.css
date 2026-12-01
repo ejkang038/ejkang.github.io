@@ -183,7 +183,6 @@ nav {
   width: 48px; height: 40px; border-radius: 100px; color: #fff; font-size: 20px;
   transition: background 0.2s ease, transform 0.25s ease;
 }
-.detail-nav .detail-arrow:hover { background: rgba(255, 255, 255, 0.14); }
 .detail-arrow { font-size: 32px; line-height: 1; color: #111; text-decoration: none; display: inline-block; transition: transform 0.25s ease; }
 .detail-arrow--prev:hover { transform: translateX(-8px); }
 .detail-arrow--next:hover { transform: translateX(8px); }
@@ -244,9 +243,8 @@ nav {
 /* Image lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(17,17,17,0.92); }
 .lightbox.open { display: flex; }
-.lb-stage { position: relative; }
 .lightbox img { display: block; max-width: 90vw; max-height: calc(100vh - 48px); object-fit: contain; }
-.lb-nav { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); transition: opacity 0.3s ease; } /* 40px from the image edge, same as the case study gap */
+.lb-nav { bottom: 40px; transition: opacity 0.3s ease; } /* fixed at the bottom center of the screen, same spot for every image */
 .lb-nav.idle { opacity: 0; pointer-events: none; }
 .lb-nav button { border: none; background: none; padding: 0; cursor: pointer; }
 .lb-nav button:focus:not(:focus-visible) { outline: none; }
