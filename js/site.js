@@ -287,3 +287,37 @@ var setScrollContext;
     });
   });
 })();
+
+/* Image lightbox: click to enlarge, arrows / keys / swipe move through the page's images */
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.detail-hero-img img, .gallery-img img, .hscroll-item img, .graphic-gallery img'));
+  if (!imgs.length) return;
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.innerHTML = '<img alt=""><button class="lb-prev" aria-label="Previous">\u2190</button><button class="lb-next" aria-label="Next">\u2192</button>';
+  document.body.appendChild(box);
+  var view = box.querySelector('img'), idx = 0;
+  function show(i) { idx = (i + imgs.length) % imgs.length; view.src = imgs[idx].currentSrc || imgs[idx].src; }
+  function close() { box.classList.remove('open'); }
+  imgs.forEach(function (img, i) {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function () { show(i); box.classList.add('open'); });
+  });
+  box.addEventListener('click', function (e) {
+    if (e.target.className === 'lb-prev') show(idx - 1);
+    else if (e.target.className === 'lb-next') show(idx + 1);
+    else if (e.target !== view) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
