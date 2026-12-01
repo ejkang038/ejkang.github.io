@@ -244,8 +244,7 @@ nav {
 /* Image lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(17,17,17,0.92); }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
-.lightbox button { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; line-height: 1; font-family: inherit; border: none; border-radius: 50%; background: rgba(255,255,255,0.15); color: #fff; font-size: 20px; cursor: pointer; }
-.lightbox button svg, .detail-arrow svg { display: block; }
-.lightbox button:focus:not(:focus-visible) { outline: none; }
-.lb-prev { left: 16px; } .lb-next { right: 16px; }
+.lightbox img { max-width: 90vw; max-height: calc(100vh - 160px); object-fit: contain; }
+.lb-nav button { border: none; background: none; padding: 0; cursor: pointer; }
+.lb-nav button:focus:not(:focus-visible) { outline: none; }
+.detail-arrow svg { display: block; }

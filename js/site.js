@@ -294,7 +294,7 @@ var setScrollContext;
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lightbox';
-  box.innerHTML = '<img alt=""><button class="lb-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="lb-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>';
+  box.innerHTML = '<img alt=""><div class="detail-nav lb-nav"><button class="detail-arrow detail-arrow--prev lb-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="detail-arrow detail-arrow--next lb-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>';
   document.body.appendChild(box);
   var view = box.querySelector('img'), idx = 0;
   function show(i) { idx = (i + imgs.length) % imgs.length; view.src = imgs[idx].currentSrc || imgs[idx].src; }
@@ -306,7 +306,7 @@ var setScrollContext;
   box.addEventListener('click', function (e) {
     if (e.target.closest('.lb-prev')) show(idx - 1);
     else if (e.target.closest('.lb-next')) show(idx + 1);
-    else if (e.target !== view) close();
+    else if (e.target !== view && !e.target.closest('.lb-nav')) close();
   });
   document.addEventListener('keydown', function (e) {
     if (!box.classList.contains('open')) return;
