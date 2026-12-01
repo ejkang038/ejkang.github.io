@@ -294,14 +294,21 @@ var setScrollContext;
   if (!imgs.length) return;
   var box = document.createElement('div');
   box.className = 'lightbox';
-  box.innerHTML = '<img alt=""><div class="detail-nav lb-nav"><button class="detail-arrow detail-arrow--prev lb-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="detail-arrow detail-arrow--next lb-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>';
+  box.innerHTML = '<div class="lb-stage"><img alt=""><div class="detail-nav lb-nav"><button class="detail-arrow detail-arrow--prev lb-prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><button class="detail-arrow detail-arrow--next lb-next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div></div>';
   document.body.appendChild(box);
-  var view = box.querySelector('img'), idx = 0;
+  var view = box.querySelector('img'), nav = box.querySelector('.lb-nav'), idx = 0, timer;
+  // arrows fade out after 3s without mouse movement, and come back on move or touch
+  function wake() {
+    nav.classList.remove('idle'); clearTimeout(timer);
+    timer = setTimeout(function () { if (!nav.matches(':hover')) nav.classList.add('idle'); }, 3000);
+  }
+  box.addEventListener('mousemove', wake);
+  box.addEventListener('touchstart', wake, { passive: true });
   function show(i) { idx = (i + imgs.length) % imgs.length; view.src = imgs[idx].currentSrc || imgs[idx].src; }
   function close() { box.classList.remove('open'); }
   imgs.forEach(function (img, i) {
     img.style.cursor = 'zoom-in';
-    img.addEventListener('click', function () { show(i); box.classList.add('open'); });
+    img.addEventListener('click', function () { show(i); box.classList.add('open'); wake(); });
   });
   box.addEventListener('click', function (e) {
     if (e.target.closest('.lb-prev')) show(idx - 1);

@@ -244,7 +244,10 @@ nav {
 /* Image lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(17,17,17,0.92); }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 90vw; max-height: calc(100vh - 160px); object-fit: contain; }
+.lb-stage { position: relative; }
+.lightbox img { display: block; max-width: 90vw; max-height: calc(100vh - 48px); object-fit: contain; }
+.lb-nav { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); transition: opacity 0.3s ease; } /* 40px from the image edge, same as the case study gap */
+.lb-nav.idle { opacity: 0; pointer-events: none; }
 .lb-nav button { border: none; background: none; padding: 0; cursor: pointer; }
 .lb-nav button:focus:not(:focus-visible) { outline: none; }
 .detail-arrow svg { display: block; }
